@@ -102,7 +102,7 @@ Example for GL:
 
 ```c
 #define GLAD_GL_IMPLEMENTATION
-#include <glad/glad.h>
+#include <glad/gl.h>
 
 int main(void) {
     // ...
