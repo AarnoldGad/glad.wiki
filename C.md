@@ -116,14 +116,21 @@ int main(void) {
 ## Loader
 
 The loader option adds an internal loader into the generated files. This is useful if you are not
-using a library that cotains a loader (e.g. you're not using GLFW or SDL). Even though the loader
-can be used even if you are using e.g. GLFW it is not recommended.
+using a library that cotains a loader (e.g. you're **not** using GLFW, SDL, Qt or similar).
 
 The following function will be added:
 
 ```c
 GLAPI int gladLoad{API}InternalLoader();
 ```
+
+Some APIs (`egl`, `gles1`, `gles2`, `glx`) should be unloaded at the end of the program, this can be done through:
+
+```c
+GLAPI void gladUnload{API}InternalLoader();
+```
+
+**NOTE:** Even after multiple calls to `gladLoad{API}InternalLoader()` only one call to `gladUnload{API}InternalLoader()` is required.
 
 ## Debugging
 
