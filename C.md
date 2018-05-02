@@ -142,10 +142,11 @@ By default the added indirection (`glad_debug_glClear`) calls the "pre callback"
 Callbacks can be set with the following functions:
 
 ```c
-typedef void (* GLADcallback)(const char *name, void *funcptr, int len_args, ...);
+typedef void (* GLADprecallback)(const char *name, void *funcptr, int len_args, ...);
+typedef void (* GLADpostcallback)(void *ret, const char *name, void *funcptr, int len_args, ...);
 
-void gladSet{API}PreCallback(GLADcallback cb);
-void gladSet{API}PostCallback(GLADcallback cb);
+void gladSet{API}PreCallback(GLADprecallback cb);
+void gladSet{API}PostCallback(GLADpostcallback cb);
 ```
 
 By default the "pre callback" clears all errors and the "post callback" checks for an error using `glGetError`.
