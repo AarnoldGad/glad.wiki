@@ -171,5 +171,23 @@ An excerpt of the generated code:
 
 ## Multi Context
 
-TODO
+By default glad generates everything as a global variable, which works fine for most usecases. 
+But when you have to support multiple contexts it becomes basically impossible to do so.
+If multi context is enabled all function pointers and variables are inside a `struct`,
+one instance per context.
+
+Glad will generate a struct called `Glad{API}Context` which can be passed to a loader function
+which has been modified to accept the context as first parameter.
+
+The symbols within the struct have their prefix stripped, e.g. `glClear` turns into `gl->Clear`, 
+this also applies to flags like `GLAD_GL_EXT_framebuffer_multisample` which turns into
+`gl->EXT_framebuffer_multisample`.
+
+By default glad does **not** generate global aliases. This can be turned on with the "mx global" 
+option. Next to the context struct a global instance of said struct will be generated, which can be
+populated through `gladSet{API}Context(struct Glad{API}Context *context)` 
+and queried through `struct Glad{API}Context* gladGet{API}Context()`. **Using any loader function
+will automatically set the global handle.**
+
+**NOTE:** the mx option can not be used together with the debug option.
 
