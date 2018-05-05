@@ -39,7 +39,9 @@ In most cases you will be using `gladLoad{API}Simple`, most libraries like [GLFW
 provide a loader which is compatible with this function.
 
 The return value of `gladLoad{API}` and `gladLoad{API}Simple` is the actual loaded version of the API.
-The version is calculated using the formula `major * 10 + minor`. On error 0 is returned.
+To extract the major and minor version out of the return value you can use the `GLAD_VERSION_MAJOR(version)`
+and `GLAD_VERSION_MINOR(version)` macros. Currently the return value is calculated using the formula
+`major * 1000 + minor` but **this may change in the future**.
 
 **NOTE:** since some APIs require additional information in order to be initialized the loader 
 signature may vary depending on the API (e.g. WGL and EGL have different signatures).
@@ -87,7 +89,7 @@ Initializing glad with `glfwGetProcAddress` and extracting the loaded major and 
     }
 
     // Successfully loaded OpenGL
-    std::cout << "Loaded OpenGL " << version / 10 << "." << version % 10 << std::endl;
+    std::cout << "Loaded OpenGL " << GLAD_VERSION_MAJOR(version) << "." << GLAD_VERSION_MINOR(version) << std::endl;
 ```
 
 ## Header Only
