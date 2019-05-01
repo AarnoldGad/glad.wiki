@@ -12,7 +12,7 @@
 All public and glad specific symbols follow certain rules:
 
 1. All symbols contain the API (GL, GLES2, WGL, etc.), in the following this will be marked as `{API}`
-1. All symbols are equally named across all APIs (e.g. `gladLoad{API}Simple`)
+1. All symbols are equally named across all APIs (e.g. `gladLoad{API}`)
 1. Functions are prefixed with `glad`
 1. Structs are prefixed with `Glad`
 1. Macros are prefixed with `GLAD_`
@@ -27,7 +27,7 @@ Glad exposes two with similiar APIs by default:
 ```c
 typedef void (*GLADapiproc)(void);
 typedef GLADapiproc (*GLADloadfunc)(const char *name);
-typedef GLADapiproc (*GLADuserptrloadfunc)(const char *name, void *userptr);
+typedef GLADapiproc (*GLADuserptrloadfunc)(void *userptr, const char *name);
 
 int gladLoad{API}(GLADloadfunc load);
 int gladLoad{API}UserPtr(GLADuserptrloadfunc load, void *userptr);
