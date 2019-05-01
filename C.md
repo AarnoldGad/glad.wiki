@@ -1,11 +1,165 @@
 ## Contents
 
+1. [Quickstart](#quick-start)
+    1. [GLFW](#glfw)
+    1. [SDL](#sdl)
+    1. [Built-In Loader](#built-in-loader)
+    1. [CMake](#cmake)
 1. [Basic API](#basic-api)
 1. [Header Only](#header-only)
 1. [Loader](#loader)
 1. [Debugging](#debugging)
 1. [Aliasing](#aliasing)
 1. [Multi Context](#multi-context)
+
+## Quick Start
+
+Generate the bindings you need with the [online generator](https://glad.sh), most commonly
+you just want to select an OpenGL version, add the OpenGL extensions you want and click generate.
+
+If you're not using `GLFW`, `SDL`, `Qt` or a windowing library that provides some kind of `GetProcAddress`
+function, you also need to tick the `loader` option.
+
+Add the generated files to your project and compile with them:
+
+```
+src
+└── main.c
+glad
+├── src
+│  └── gl.c
+├── include
+│  ├── glad
+│  │  └── gl.h
+│  └── KHR
+│     └── khrplatform.h
+
+# gcc src/main.c glad/src/gl.c -Iglad/include -lglfw -ldl
+```
+
+### GLFW
+
+Include glad before GLFW:
+
+```c
+#include <glad/gl.h>
+#include <GLFW/glfw3.h>
+```
+
+Initialize glad after creating a context:
+
+
+```c
+GLFWwindow* window = glfwCreateWindow(WIDTH, HEIGHT, "[glad] GL with GLFW", NULL, NULL);
+glfwMakeContextCurrent(window);
+
+int version = gladLoadGL(glfwGetProcAddress);
+printf("GL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
+```
+
+The full example: [gl_glfw.c](https://github.com/Dav1dde/glad/blob/glad2/example/c/gl_glfw.c).
+
+
+### SDL
+
+Include glad before SDL:
+
+```c
+#include <glad/gl.h>
+#include <SDL.h>
+#include <SDL_opengl.h>
+```
+
+Initialize glad after creating a context:
+
+```c
+SDL_GLContext context = SDL_GL_CreateContext(window);
+
+int version = gladLoadGL((GLADloadfunc) SDL_GL_GetProcAddress);
+printf("GL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
+```
+
+The full example: [gl_sdl2.c](https://github.com/Dav1dde/glad/blob/glad2/example/c/gl_sdl2.c).
+
+### Built-In Loader
+
+In the previous `glfw` and `SDL` examples the windowing library is used to load OpenGL through
+`glfwGetProcAddress` or `SDL_GL_GetProcAddress`.
+
+Glad can be configured to include a loader (by ticking the loader option) and makes the loading
+independent from the windowing library (you should use the one from the windowing library if you use one!).
+
+```c
+// Create OpenGL context first
+
+// Load glad
+int version = gladLoaderLoadGL();
+printf("GL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
+
+// .. Render
+
+// Unload glad before exiting
+gladLoaderUnloadGL();
+```
+
+### CMake
+
+#### Including glad sources
+
+You can simply download the glad sources from the [online generator](https://glad.sh) and compile
+with them:
+
+```
+glad
+├── src
+│  └── gl.c
+├── include
+│  ├── glad
+│  │  └── gl.h
+│  └── KHR
+│     └── khrplatform.h
+```
+
+And in your `CMakesLists.txt`:
+
+```cmake
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/glad/include)
+file(GLOB BUTTERFLIES_SOURCES_C ${CMAKE_CURRENT_SOURCE_DIR} *.c glad/src/gl.c)
+```
+
+#### Generating during build process
+
+Using glad with CMake requires a slight modification of your `CMakeLists.txt`,
+a Python interpreter and the glad sources (e.g. embedded as a git submodule).
+
+```cmake
+cmake_minimum_required(VERSION 3.1)
+project(my_project C CXX)
+
+find_package(glfw3 REQUIRED)
+
+# Path to glad directory
+set(GLAD_SOURCES_DIR "${PROJECT_SOURCE_DIR}/external/glad/")
+# Path to glad cmake files
+add_subdirectory("${GLAD_SOURCES_DIR}/cmake" glad_cmake)
+
+# Specify glad settings
+glad_add_library(glad_gl_core_33 REPRODUCIBLE API gl:core=3.3)
+
+add_executable(multiwin_mx
+    multiwin_mx.cpp
+    )
+
+# Add glad to your project
+target_link_libraries(multiwin_mx
+    PUBLIC
+        glad_gl_core_33
+        glfw
+    )
+```
+
+The full example: [multiwin_mx](https://github.com/Dav1dde/glad/tree/glad2/example/c%2B%2B/multiwin_mx).
+
 
 ## Basic API
 
