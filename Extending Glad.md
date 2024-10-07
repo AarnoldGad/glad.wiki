@@ -173,7 +173,7 @@ variable of your custom generator. For example:
 
 ```python
 from glad.generator import JinjaGenerator
-from glad.config import Config
+from glad.config import Config, ConfigOption
 
 class MyConfig(Config):
     DEBUG = ConfigOption(
