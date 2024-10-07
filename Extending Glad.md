@@ -2,10 +2,10 @@
 
 Glad can be extended to add support for new languages and specifications using [setuptools entry points](https://setuptools.readthedocs.io/en/latest/pkg_resources.html#entry-points).
 
-The proper way to this is to create a new [python package](https://packaging.python.org/en/latest/tutorials/packaging-projects/) 
+The proper way to do this is to create a new [python package](https://packaging.python.org/en/latest/tutorials/packaging-projects/) 
 and add the additional language and/or specification to the right list of entry points.
 
-The page is intended to give some guidelines on how to create a plugin for
+This page is intended to give some general guidelines on how to create a plugin for
 glad, however, the author recommends taking example on how [glad
 itself](https://github.com/Dav1dde/glad) or the [existing plugins](Home#Plugins) implement their features
 (specifications and generators).
@@ -19,7 +19,7 @@ extending_glad/
 └── pyproject.toml
 ```
 
-More information on what the `pyproject.toml` file is can be found [here](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+More information on what the `pyproject.toml` file is can be found [here](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
 You can start by adding the following lines to `pyproject.toml`:
 
@@ -39,11 +39,13 @@ Then you can add information about your plugin, specifying its name, description
 name = "my-glad-plugin"
 version = "1.0.0"
 description = "A new plugin for glad2!"
-dependencies = ["Jinja2>=2.7,<4.0","glad2"]
+dependencies = ["glad2"]
 ```
 
 The complete documentation of the `[project]` table is available [here](https://packaging.python.org/en/latest/specifications/pyproject-toml/#declaring-project-metadata-the-project-table).
-You can also take example on [glad's repository](https://github.com/Dav1dde/glad/blob/glad2/pyproject.toml) or on the [existing plugins](Home#Plugins).
+You can also take example on the [glad repository](https://github.com/Dav1dde/glad/blob/glad2/pyproject.toml) or on the [existing plugins](Home#Plugins).
+
+The `dependencies` field must include (of course) `glad2` and any other dependency required by your plugin, if any.
 
 ### Add a specification
 
@@ -76,7 +78,7 @@ adding the following lines at the end of your `pyproject.toml`:
 gl = "glad_plugin.specification.my_specification:GL"
 ```
 
-The final file structure would looks like this:
+The final file structure should look like this:
 
 ```ini
 extending_glad/
@@ -124,11 +126,11 @@ class MyGenerator(JinjaGenerator):
 ```
 
 Here, the `TEMPLATES` static variable gives the location(s) of the `templates`
-directory, containing the [Jinja2](http://jinja.pocoo.org/) template files. For
+directory(ies), containing the [Jinja2](http://jinja.pocoo.org/) template files. For
 more information on the `Config` variable, see [how to implement a custom
 Config](#custom-generator-config). The `get_templates` method must return a
 list of tuples, associating the name of a template file to the name of the file
-containing the resulting generated code.
+that will contain the resulting generated code.
 
 For the generator to be detected by glad, you must add the generator class to
 the `glad.generator` entry point in your `pyproject.toml` file. For example,
@@ -152,7 +154,7 @@ extending_glad/
             └── __init__.py
 ```
 
-where the `__init__.py` contains the `MyGenerator` class, and the `templates`
+where the `__init__.py` file contains the `MyGenerator` class, and the `templates`
 directory contains the [Jinja2](http://jinja.pocoo.org/) templates used by the
 generator, as given by the `get_templates` method.
 
@@ -160,7 +162,7 @@ generator, as given by the `get_templates` method.
 
 ### Testing
 
-Having the [glad2 packages](https://pypi.org/project/glad2/) installed, you can
+Having the [glad2 package](https://pypi.org/project/glad2/) installed, you can
 test your plugin by installing it locally using pip and running `glad`
 normally.
 
