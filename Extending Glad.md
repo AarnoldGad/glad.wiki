@@ -175,7 +175,7 @@ variable of your custom generator. For example:
 from glad.generator import JinjaGenerator
 from glad.config import Config
 
-def MyConfig(Config):
+class MyConfig(Config):
     DEBUG = ConfigOption(
         converter=bool,
         default=False,
@@ -188,7 +188,7 @@ def MyConfig(Config):
     )
     #...
 
-def MyGenerator(JinjaGenerator):
+class MyGenerator(JinjaGenerator):
     # ...
     Config = MyConfig
     # ...
