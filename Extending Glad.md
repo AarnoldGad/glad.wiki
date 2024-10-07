@@ -157,8 +157,45 @@ extending_glad/
 where the `__init__.py` file contains the `MyGenerator` class, and the `templates`
 directory contains the [Jinja2](http://jinja.pocoo.org/) templates used by the
 generator, as given by the `get_templates` method.
+The name of the entry point (here `my_lang`) will be the name used on the
+command line to invoke this generator, e.g `glad --api gl:core=3.3 --out-path
+glad-gl my_lang`.
 
 ### Custom generator config
+
+Custom command line options can be used in association with the generator to
+alter the code it generates and conditionally add features such as [multi
+context](C#multi-context) or [debugging](C#debugging).
+
+A custom configuration class inheriting from `glad.config.Config` can be
+defined and instanciated by the `Config` static
+variable of your custom generator. For example:
+
+```python
+from glad.generator import JinjaGenerator
+from glad.config import Config
+
+def MyConfig(Config):
+    DEBUG = ConfigOption(
+        converter=bool,
+        default=False,
+        description='Enables generation of a debug build'
+    )
+    MX = ConfigOption(
+        converter=bool,
+        default=False,
+        description='Enables support for multiple GL contexts'
+    )
+    #...
+
+def MyGenerator(JinjaGenerator):
+    # ...
+    Config = MyConfig
+    # ...
+```
+
+The static variables of the `MyConfig` class will then appear as options when invoking
+`glad my_lang --help` from the command line.
 
 ### Testing
 
